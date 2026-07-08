@@ -5,6 +5,7 @@ from __future__ import annotations
 # Free standard shipping at or above this order subtotal (USD).
 FREE_SHIPPING_THRESHOLD = 75.0
 STANDARD_SHIPPING = 7.95
+GIFT_WRAP_FEE = 4.95
 
 
 def apply_member_discount(subtotal: float, is_member: bool) -> float:
@@ -27,3 +28,15 @@ def order_total(subtotal: float, is_member: bool = False) -> float:
     """Compute the final order total: member discount, then shipping."""
     discounted = apply_member_discount(subtotal, is_member)
     return round(discounted + shipping_cost(discounted), 2)
+
+
+def loyalty_points(subtotal: float) -> int:
+    """Return loyalty points earned: 1 point per whole USD spent."""
+    if subtotal < 0:
+        raise ValueError("subtotal must not be negative")
+    return int(subtotal)
+
+
+def gift_wrap_fee() -> float:
+    """Return the flat gift-wrap fee (USD)."""
+    return GIFT_WRAP_FEE
