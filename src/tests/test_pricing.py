@@ -1,4 +1,11 @@
-from northpeak.pricing import apply_member_discount, shipping_cost, order_total
+from northpeak.pricing import (
+    apply_member_discount,
+    shipping_cost,
+    order_total,
+    loyalty_points,
+    gift_wrap_fee,
+    GIFT_WRAP_FEE,
+)
 
 
 def test_member_discount():
@@ -20,3 +27,19 @@ def test_negative_subtotal_rejected():
     import pytest
     with pytest.raises(ValueError):
         order_total(-1.0)
+
+
+def test_loyalty_points_rounds_down_to_whole_dollars():
+    assert loyalty_points(9.99) == 9
+    assert loyalty_points(10.0) == 10
+    assert loyalty_points(10.5) == 10
+
+
+def test_loyalty_points_negative_subtotal_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        loyalty_points(-1.0)
+
+
+def test_gift_wrap_fee_returns_flat_fee():
+    assert gift_wrap_fee() == GIFT_WRAP_FEE
